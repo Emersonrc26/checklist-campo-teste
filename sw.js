@@ -1,6 +1,6 @@
 // Guarda o app no aparelho para funcionar sem internet.
 // Gerado por build-pwa.ps1 a partir de sw-modelo.js (não edite o sw.js das pastas pwa diretamente).
-const VERSION = "v23";
+const VERSION = "v24";
 // O app oficial e o de teste ficam no mesmo endereço (emersonrc26.github.io) e dividem o armazenamento
 // de cache do navegador: cada um só mexe nos caches com o próprio prefixo.
 const PREFIX = "relatorios-gpbr-teste-";
@@ -25,6 +25,7 @@ const APP = [
   "./icons/icon-512.png",
   "./icons/maskable-512.png",
   "./icons/apple-touch-icon.png",
+  "./icons/badge-96.png",
 ];
 
 // O GitHub Pages manda o navegador guardar os arquivos por 10 minutos. Na instalação de uma
@@ -71,7 +72,7 @@ self.addEventListener("push", e => {
   const n = d.notification || {}, x = d.data || {};
   e.waitUntil(self.registration.showNotification(n.title || x.title || "Relatórios GPBR", {
     body: n.body || x.body || "O app foi atualizado. Abra para ver as novidades.",
-    icon: "./icons/icon-192.png", badge: "./icons/icon-192.png", tag: "gpbr-aviso", renotify: true, data: {url: "./"}
+    icon: "./icons/icon-192.png", badge: "./icons/badge-96.png", tag: "gpbr-aviso", renotify: true, data: {url: "./"}
   }));
 });
 self.addEventListener("notificationclick", e => {
