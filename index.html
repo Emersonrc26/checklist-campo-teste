@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script>window.APP_CONFIG = {variant:"teste", db:"checklist-campo-teste"}; window.APP_VERSION = "v19"; window.APP_NEWS = [{"t":"Visual novo","d":"Tela inicial com o último rascunho para continuar, ícone e cor por tipo de relatório e progresso em cada relatório."},{"t":"Checklist mais rápido","d":"Ao marcar Bom, a tela desce sozinha para o próximo item. Dá para desligar em Ajustes."},{"t":"N/A","d":"A opção N/D agora se chama N/A, também nos relatórios antigos e no PDF."}];</script>
+<script>window.APP_CONFIG = {variant:"teste", db:"checklist-campo-teste"}; window.APP_VERSION = "v20"; window.APP_NEWS = [{"t":"Próximo item sozinho","d":"Ao responder qualquer opção de um item, a tela desce para o próximo. Dá para desligar em Ajustes."},{"t":"Abertura nova","d":"A tela de abertura ganhou o visual do mapa de curvas de nível com a varredura do radar."}];</script>
 <script src="logos.js"></script>
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -386,6 +386,28 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);outline:none;
 .bar .ring circle{transition:stroke-dasharray .3s}
 .bar .status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion: reduce){.sec>h3 .sbar i,.bar .ring circle{transition:none}}
+
+/* abertura "Talude": curvas de nível em tela cheia e a varredura do radar (o único movimento do app) */
+.splash{background:var(--bar,#1C2830);align-items:flex-start;justify-content:flex-end;text-align:left;gap:0;overflow:hidden;
+  padding:calc(32px + env(safe-area-inset-top,0px)) max(28px,env(safe-area-inset-right,0px)) calc(112px + env(safe-area-inset-bottom,0px)) max(28px,env(safe-area-inset-left,0px))}
+.splash .sp-topo{position:absolute;inset:0;background:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20420%20900'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cg%20fill%3D'none'%20stroke%3D'%23ffffff'%20stroke-opacity%3D'.09'%20stroke-width%3D'1.2'%3E%3Cpath%20d%3D'M-40%2040%20C%2090%2010%2C%20170%2080%2C%20260%2032%20S%20400%20-10%2C%20460%2054'%2F%3E%3Cpath%20d%3D'M-40%2090%20C%2090%2048%2C%20170%20142%2C%20260%2082%20S%20400%2028%2C%20460%20104'%2F%3E%3Cpath%20d%3D'M-40%20140%20C%2090%2086%2C%20170%20204%2C%20260%20132%20S%20400%2066%2C%20460%20154'%2F%3E%3Cpath%20d%3D'M-40%20190%20C%2090%20124%2C%20170%20266%2C%20260%20182%20S%20400%20104%2C%20460%20204'%2F%3E%3Cpath%20d%3D'M-40%20240%20C%2090%20210%2C%20170%20280%2C%20260%20232%20S%20400%20190%2C%20460%20254'%2F%3E%3Cpath%20d%3D'M-40%20290%20C%2090%20248%2C%20170%20342%2C%20260%20282%20S%20400%20228%2C%20460%20304'%2F%3E%3Cpath%20d%3D'M-40%20340%20C%2090%20286%2C%20170%20404%2C%20260%20332%20S%20400%20266%2C%20460%20354'%2F%3E%3Cpath%20d%3D'M-40%20390%20C%2090%20324%2C%20170%20466%2C%20260%20382%20S%20400%20304%2C%20460%20404'%2F%3E%3Cpath%20d%3D'M-40%20440%20C%2090%20410%2C%20170%20480%2C%20260%20432%20S%20400%20390%2C%20460%20454'%2F%3E%3Cpath%20d%3D'M-40%20490%20C%2090%20448%2C%20170%20542%2C%20260%20482%20S%20400%20428%2C%20460%20504'%2F%3E%3Cpath%20d%3D'M-40%20540%20C%2090%20486%2C%20170%20604%2C%20260%20532%20S%20400%20466%2C%20460%20554'%2F%3E%3Cpath%20d%3D'M-40%20590%20C%2090%20524%2C%20170%20666%2C%20260%20582%20S%20400%20504%2C%20460%20604'%2F%3E%3Cpath%20d%3D'M-40%20640%20C%2090%20610%2C%20170%20680%2C%20260%20632%20S%20400%20590%2C%20460%20654'%2F%3E%3Cpath%20d%3D'M-40%20690%20C%2090%20648%2C%20170%20742%2C%20260%20682%20S%20400%20628%2C%20460%20704'%2F%3E%3Cpath%20d%3D'M-40%20740%20C%2090%20686%2C%20170%20804%2C%20260%20732%20S%20400%20666%2C%20460%20754'%2F%3E%3Cpath%20d%3D'M-40%20790%20C%2090%20724%2C%20170%20866%2C%20260%20782%20S%20400%20704%2C%20460%20804'%2F%3E%3Cpath%20d%3D'M-40%20840%20C%2090%20810%2C%20170%20880%2C%20260%20832%20S%20400%20790%2C%20460%20854'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/cover no-repeat}
+.splash .sp-sweep{position:absolute;left:78%;top:28%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(226,105,15,0) 0deg,rgba(226,105,15,0) 300deg,rgba(226,105,15,.26) 358deg,rgba(226,105,15,0) 360deg);
+  -webkit-mask:radial-gradient(circle,#000 0,#000 30%,transparent 60%);mask:radial-gradient(circle,#000 0,#000 30%,transparent 60%);
+  animation:sp-varre 2.4s cubic-bezier(.4,.1,.3,1) both}
+.splash .sp-radar{position:absolute;left:78%;top:28%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#E2690F;box-shadow:0 0 0 6px rgba(226,105,15,.18),0 0 0 18px rgba(226,105,15,.07)}
+@keyframes sp-varre{from{transform:rotate(-140deg);opacity:0}15%{opacity:1}to{transform:rotate(200deg);opacity:1}}
+.splash .sp-body{position:relative;display:flex;flex-direction:column;gap:12px;max-width:22rem}
+.splash .sp-mark{width:58px;height:58px;border-radius:16px;background:#E2690F;color:#fff;display:grid;place-items:center;margin-bottom:6px}
+.splash .sp-mark svg{width:32px;height:32px}
+.splash h1{font-size:54px;line-height:.95;letter-spacing:-.01em;text-transform:none}
+.splash p{letter-spacing:0;color:#B9C4C9;font-size:16px;line-height:1.4}
+.splash .teste-tag{letter-spacing:0;font-size:14px}
+.splash .load{width:100%;max-width:220px;margin-top:10px}
+.splash .load i{background:#E2690F}
+.splash .dev{left:max(28px,env(safe-area-inset-left,0px));right:auto;flex-direction:row;gap:6px;align-items:baseline;letter-spacing:0;text-transform:none;font-size:14px}
+.splash .dev b{font-size:16px;letter-spacing:0}
+@media (prefers-reduced-motion: reduce){.splash .sp-sweep{animation:none;transform:rotate(200deg)}}
 </style>
 
 <header class="top">
@@ -405,12 +427,17 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);outline:none;
 </div>
 <div class="modal" id="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="splash" id="splash" role="button" tabindex="0" aria-label="Abrir os relatórios">
-  <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="20" y="14" width="56" height="74" rx="4" fill="#D9640A"/><rect x="26" y="22" width="44" height="60" rx="2" fill="#F2F5F4"/><rect x="36" y="9" width="24" height="11" rx="3" fill="#15202B" stroke="#D9640A" stroke-width="3"/><path d="M35 52l9 9 17-20" fill="none" stroke="#1D8549" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <h1>Relatórios<br>GPBR</h1>
-  <p>Inspeção · Preventiva · Corretiva</p>
-  <p class="teste-tag" id="splashTeste" hidden>VERSÃO DE TESTE</p>
-  <div class="load"><i></i></div>
-  <div class="dev">Desenvolvido por<b>Emerson Costa</b></div>
+  <div class="sp-topo" aria-hidden="true"></div>
+  <div class="sp-sweep" aria-hidden="true"></div>
+  <span class="sp-radar" aria-hidden="true"></span>
+  <div class="sp-body">
+    <span class="sp-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/></svg></span>
+    <h1>Relatórios<br>GPBR</h1>
+    <p>Preventiva, inspeção, corretiva e report diário, do campo direto para o PDF.</p>
+    <p class="teste-tag" id="splashTeste" hidden>Versão de teste</p>
+    <div class="load"><i></i></div>
+  </div>
+  <div class="dev">Desenvolvido por <b>Emerson Costa</b></div>
 </div>
 <div class="drawer" id="drawer" hidden>
   <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
@@ -1233,7 +1260,7 @@ function contarSecao(sec){
   const c = sec.querySelector("h3 .c"), b = sec.querySelector("h3 .sbar i");
   if(c) c.textContent = feitos + " de " + its.length; if(b) b.style.width = Math.round(feitos / its.length * 100) + "%";
 }
-// depois de marcar "Bom", rola a tela até o próximo item (Ajustes: "Ao marcar Bom, ir para o próximo item")
+// depois de responder um item, rola a tela até o próximo (Ajustes: "Ao responder um item, ir para o próximo")
 function proximoItem(it){
   const todos = [...document.querySelectorAll("#view .item")], prox = todos[todos.indexOf(it) + 1]; if(!prox) return;
   const suave = !matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1345,8 +1372,8 @@ document.addEventListener("click", async e => {
     if(tx) document.querySelectorAll(`[data-when="${tx[1]}"]`).forEach(el => { el.hidden = getPath(R, path) !== el.dataset.whenV; if(!el.hidden) el.querySelector("textarea, input")?.focus({preventScroll:true}); });
     const m = path.match(/^answers\.(\w+)\.status$/);
     if(m){ const it = document.getElementById("it-"+m[1]); const obs = it && it.querySelector(".obs"); const st = getPath(R, path); const need = NEED.has(st);
-      if(it){ it.dataset.st = st ? TONE[st] || "na" : ""; contarSecao(it.closest(".sec")); if(st === "Bom" && settings.autoNext !== false) proximoItem(it); }
-      if(obs){ obs.placeholder = need ? needPh(st) : "Observação (opcional)"; obs.classList.toggle("need", need && !obs.value); if(need) obs.focus({preventScroll:true}); } }
+      if(it){ it.dataset.st = st ? TONE[st] || "na" : ""; contarSecao(it.closest(".sec")); if(st && settings.autoNext !== false) proximoItem(it); }
+      if(obs){ obs.placeholder = need ? needPh(st) : "Observação (opcional)"; obs.classList.toggle("need", need && !obs.value); if(need && settings.autoNext === false) obs.focus({preventScroll:true}); } }
     touch(); return;
   }
   if(b.dataset.chip){
@@ -1666,7 +1693,7 @@ async function openSettings(){
       `<button type="button" role="radio" aria-checked="${settings.theme===k}" class="acc${settings.theme===k?" on":""}" data-theme-opt="${k}">${l}</button>`).join("")}</div>
       <span style="font-size:13px;color:var(--muted)">Automático segue o celular. O claro é mais fácil de ler sob sol forte.</span></div>
     <label class="switch"><input type="checkbox" id="st-stamp" ${settings.stamp?"checked":""}> Carimbar data, hora e TAG nas fotos</label>
-    <label class="switch"><input type="checkbox" id="st-next" ${settings.autoNext !== false?"checked":""}> Ao marcar Bom, ir para o próximo item</label>
+    <label class="switch"><input type="checkbox" id="st-next" ${settings.autoNext !== false?"checked":""}> Ao responder um item, ir para o próximo</label>
     <label class="switch"><input type="checkbox" id="st-gal" ${settings.gallery?"checked":""}> Salvar na galeria as fotos tiradas pelo app</label>
     <p style="font-size:14px">Logos impressos em todas as páginas do PDF:</p>
     ${LOGO_SLOTS.map(([k, lbl]) => slot(k, lbl)).join("")}
